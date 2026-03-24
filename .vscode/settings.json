@@ -51,6 +51,7 @@
         "**/*.toc": true,
         "**/*.lot": true,
         "**/*.bcf": true,
-        "**/*.xdv": true
+        "**/*.xdv": true,
+        "**/*.minted": true,
     },
 }

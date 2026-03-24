@@ -20,11 +20,11 @@
 \usepackage{metalogo}
 
 \hypersetup{
-  pdftitle={ITEC50 Web Systems and Technologies Laboratory \#2},
+  pdftitle={ITEC50 Web Systems and Technologies Laboratory \#4},
   pdfauthor={Lyra Phasma}
 }
 
-\title{ITEC50 Web Systems and Technologies Laboratory \#2}
+\title{ITEC50 Web Systems and Technologies Laboratory \#4}
 \author{Lyra Phasma}
 \date{February 26, 2026}
 
@@ -171,12 +171,12 @@
 
 \begin{document}
 
-\includepdf[pages={1}]{ITEC50-Lab-4.pdf}
+\includepdf[pages={1-2}]{ITEC50-Lab-4.pdf}
 
 {
   \centering
   {\huge ITEC50 Web Systems and Technologies\par}
-  {\Huge Laboratory \#2\par}
+  {\Huge Laboratory \#4\par}
 }
 
 \noindent
@@ -187,7 +187,7 @@ Lyra Phasma
 \begin{minipage}{0.5\textwidth}
 \raggedleft
 ITEC50\\
-February 26, 2026
+March 22, 2026
 \end{minipage}
 
 
@@ -205,11 +205,15 @@ Artificial intelligence assistance was used solely for formatting guidance in {\
 
 \chapter{Introduction}
 
+This submission is an evolved iteration of the project initially developed for Laboratory \#2. A review of the Laboratory \#4 requirements revealed substantial overlap, as the existing implementation already fulfills most of the required criteria, including proper semantic structure, navigation, and form handling.
+
+Instead of recreating the project from scratch, the original implementation was deliberately refined and extended to fully satisfy the specifications of Laboratory \#4. This approach emphasizes iterative development and code reuse, mirroring real-world software engineering practices.
+
 This document may appear lengthy at first glance. However, the majority of its pages consist of screenshots included to demonstrate the responsiveness and consistency of the website across different layouts and scenarios.
 
 As the live website will be publicly accessible under my newly registered domain \url{https://lyra-on.top}, it is associated with my online nickname and pen name, "Lyra Phasma." This identity allows me to maintain privacy and personal safety, particularly given the challenges I face as a member of a sexual minority, while also enabling a highly visible portfolio for academic evaluation, professional opportunities, and personal projects. Accordingly, any personal identifiers in this document (such as legal name or student ID) are intentionally omitted in publicly shared versions, including the first page—which contains the official laboratory description and grading rubric—while complete identifying information is provided through official submission channels.
 
-At the time of submission, the domain may not yet be publicly accessible due to hosting arrangements. Once deployment is finalized, I will promptly notify the instructor so that the live version may be reviewed if desired. For now, the website may be viewed at \url{https://whinee.github.io/ITEC50-Lab-2/}, hosted thru GitHub pages. The complete project source code is also maintained in a GitHub repository (\url{https://github.com/whinee/ITEC50-Lab-2}) for transparency and version control.
+At the time of submission, the domain may not yet be publicly accessible due to hosting arrangements. Once deployment is finalized, I will promptly notify the instructor so that the live version may be reviewed if desired. For now, the website may be viewed at \url{https://whinee.github.io/ITEC50-Lab-4/}, hosted thru GitHub pages. The complete project source code is also maintained in a GitHub repository (\url{https://github.com/whinee/ITEC50-Lab-4/}) for transparency and version control. This project is released under the MIT License. The full license text is included in Appendix A. The changes are logged in Appendix B.
 
 This document is organized to clearly present both the visual output and underlying implementation of the project. Each webpage section first includes screenshots demonstrating layout and responsiveness across different screen resolutions, followed immediately by the corresponding HTML source code. This structure allows the reader to directly associate the rendered result with the markup that produced it.
 
@@ -225,6 +229,45 @@ The final chapters include proper attributions for external resources used in th
 
 \input{pages.tex}
 
+\clearpage
+
+\chapter{Cascading Stylesheets (CSS) Files}
+
+\section{\texttt{assets/static/stylesheets/fonts/inconsolata.css}}
+\inputmintedstyledtwocolumns{css}{assets/static/stylesheets/fonts/inconsolata.css}
+\newpage
+
+\section{\texttt{assets/static/stylesheets/fonts/roboto.css}}
+\inputmintedstyledtwocolumns{css}{assets/static/stylesheets/fonts/roboto.css}
+\newpage
+
+\section{\texttt{assets/static/stylesheets/base.css}}
+
+Notice that there are no \texttt{!important} imperative in \texttt{assets/static/stylesheets/base.css}. That is intentional. It serves as the basis of styling for all the homepages, and thus, if a specific page has a different requirement from that of the base stylesheet, then it can be easily overriden by a \texttt{!important} imperative.
+
+\inputmintedstyledtwocolumns{css}{assets/static/stylesheets/base.css}
+\newpage
+
+\section{\texttt{assets/static/stylesheets/code.css}}
+\inputmintedstyledtwocolumns{css}{assets/static/stylesheets/code.css}
+\newpage
+
+\section{\texttt{assets/static/stylesheets/forms.css}}
+\inputmintedstyledtwocolumns{css}{assets/static/stylesheets/forms.css}
+\newpage
+
+\section{\texttt{assets/static/stylesheets/home.css}}
+\inputmintedstyledtwocolumns{css}{assets/static/stylesheets/home.css}
+\newpage
+
+\section{\texttt{assets/static/stylesheets/responsive-base.css}}
+\inputmintedstyledtwocolumns{css}{assets/static/stylesheets/responsive-base.css}
+\newpage
+
+\section{\texttt{assets/static/stylesheets/responsive-bg.css}}
+\inputmintedstyledtwocolumns{css}{assets/static/stylesheets/responsive-bg.css}
+\newpage
+
 \chapter{Build Automation and Workflow}
 
 The website project was designed around a reproducible and deterministic build pipeline using a \texttt{justfile}, executed via the \texttt{just} command runner. Rather than manually executing multiple independent commands, a single top-level build target orchestrates content generation, visual validation, performance analysis, and documentation compilation.
@@ -239,7 +282,7 @@ By programmatically constructing the blog index, the workflow eliminates the nee
 
 \section{Automated Screenshot Capture and Lighthouse Report Generation}
 
-Because Lighthouse and Puppeteer require an HTTP context for accurate rendering and performance evaluation, the script programmatically launches a temporary local development server using Python’s built-in HTTP module. This simulates a deployment environment while remaining fully local and reproducible.
+Because Lighthouse and Puppeteer require an HTTP context for accurate rendering and performance evaluation, the script programmatically launches a temporary local development server using Python's built-in HTTP module. This simulates a deployment environment while remaining fully local and reproducible.
 
 Using Puppeteer, a headless Chromium instance renders each HTML page across multiple predefined viewport dimensions. This enables systematic verification of responsive behavior across desktop and mobile screen sizes.
 
@@ -253,7 +296,7 @@ The script dynamically generates \texttt{pages.tex}, which includes:
 
 This automated generation ensures that visual documentation and source code listings remain synchronized with the live website implementation.
 
-For each page, Lighthouse is executed in headless mode to generate performance, accessibility, best practices, and SEO scores. Key metrics such as FCP, LCP, TTI, TBT, CLS, and Speed Index are extracted from the JSON output and formatted into structured \LaTeX{} tables.
+For each page, Lighthouse is executed in headless mode to generate performance, accessibility, best practices, and SEO scores. Key metrics such as FCP, LCP, TTI, TBT, CLS, and Speed Index are extracted from the JSON output and formatted into structured {\LatinModernRoman \LaTeX} tables.
 
 These scores and metrics are recorded in \texttt{lighthouse\_reports.tex}, which is incorporated into the final documentation. A detailed discussion of these results is provided in the following chapter.
 
@@ -303,41 +346,6 @@ Lighthouse is a tool developed by Google that audits web pages across several im
 
 \end{multicols}
 
-\clearpage
-
-\chapter{Cascading Stylesheets (CSS) Files}
-
-\section{\texttt{assets/static/stylesheets/fonts/inconsolata.css}}
-\inputmintedstyledtwocolumns{css}{assets/static/stylesheets/fonts/inconsolata.css}
-\newpage
-
-\section{\texttt{assets/static/stylesheets/fonts/roboto.css}}
-\inputmintedstyledtwocolumns{css}{assets/static/stylesheets/fonts/roboto.css}
-\newpage
-
-\section{\texttt{assets/static/stylesheets/base.css}}
-
-Notice that there are no \texttt{!important} imperative in \texttt{assets/static/stylesheets/base.css}? That is intentional. It serves as the basis of styling for all the homepages, and thus, if a specific page has a different requirement from that of the base stylesheet, then it can be easily overriden by a \texttt{!important} imperative.
-
-\inputmintedstyledtwocolumns{css}{assets/static/stylesheets/base.css}
-\newpage
-
-\section{\texttt{assets/static/stylesheets/code.css}}
-\inputmintedstyledtwocolumns{css}{assets/static/stylesheets/code.css}
-\newpage
-
-\section{\texttt{assets/static/stylesheets/forms.css}}
-\inputmintedstyledtwocolumns{css}{assets/static/stylesheets/forms.css}
-\newpage
-
-\section{\texttt{assets/static/stylesheets/home.css}}
-\inputmintedstyledtwocolumns{css}{assets/static/stylesheets/home.css}
-\newpage
-
-\section{\texttt{assets/static/stylesheets/responsive-base.css}}
-\inputmintedstyledtwocolumns{css}{assets/static/stylesheets/responsive-base.css}
-\newpage
-
 \chapter{Attributions}
 
 \section{Artwork}
@@ -356,7 +364,7 @@ Cess\_.2. (December 29, 2025). \textit{Untitled artwork} [Digital illustration].
     \item https://www.instagram.com/zesy.to
 \end{itemize}
 
-The file is located relative to the project’s root directory at \\
+The file is located relative to the project's root directory at \\
 \texttt{assets/static/images/Lyra-and-Dreanne-Night-Market-Cess\_.2.png}.
 
 Usage permissions granted by mutual agreement with the artist:
@@ -379,9 +387,9 @@ Asterope. (n.d.). \textit{Untitled artwork} [Digital illustration].
 The file is located relative to the project's root directory at  
 \texttt{assets/static/images/PFP-Asterope.png}.
 
-This artwork was created specifically for the author and is used with the artist’s permission.  
+This artwork was created specifically for the author and is used with the artist's permission.  
 All copyright remains with the original creator.  
-No redistribution or derivative use is permitted without the artist’s consent.
+No redistribution or derivative use is permitted without the artist's consent.
 
 \section{Fonts}
 
@@ -396,6 +404,14 @@ Pangsakulyanont T. (2018). \textit{Comic Mono} [Font]. Licensed under the MIT Li
 \appendix
 
 \newpage
+
+\chapter{License for this Project}
+
+\inputmintedstyled{markdown}{LICENSE.md}
+
+\chapter{Changelog}
+
+\inputmintedstyled{markdown}{CHANGELOG.md}
 
 \chapter{Source Code for this Document}
 

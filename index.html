@@ -36,6 +36,7 @@
         content="width=device-width,initial-scale=1,user-scalable=no" />
 
     <link href="./assets/static/stylesheets/base.css" rel="stylesheet">
+    <link href="./assets/static/stylesheets/responsive-bg.css" rel="stylesheet">
     <link href="./assets/static/stylesheets/home.css" rel="stylesheet">
     <link href="./assets/static/stylesheets/responsive-base.css" rel="stylesheet">
 </head>
@@ -65,6 +66,7 @@
     <nav id="menu">
         <ul class="links">
             <li><a href="index.html">Home</a></li>
+            <li><a href="curriculum-vitae.html">CV</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="404.html">Contact</a></li>
             <li><a href="feedback.html">Feedback</a></li>
@@ -72,52 +74,74 @@
         </ul>
     </nav>
     <div id="wrapper">
-        <div id="main">
+        <main>
             <div class="inner">
                 <header>
-                    <div id="image01" class="image">
-                        <span class="frame">
-                            <img
-                                src="./assets/static/images/PFP-Asterope-256w.webp"
-                                srcset="
-                                    ./assets/static/images/PFP-Asterope-144w.webp 144w,
-                                    ./assets/static/images/PFP-Asterope-256w.webp 256w,
-                                    ./assets/static/images/PFP-Asterope-480w.webp 480w,
-                                    ./assets/static/images/PFP-Asterope-720w.webp 720w
-                                "
-                                sizes="(max-width: 736px) 144px, 240px"
-                                alt="Lyra Phasma profile picture"
-                                decoding="async"
-                            />
-                        </span>
+                    <div class="photo-wrap">
+                        <img
+                            src="./assets/static/images/PFP-Asterope-256w.webp"
+                            srcset="
+                                ./assets/static/images/PFP-Asterope-144w.webp 144w,
+                                ./assets/static/images/PFP-Asterope-256w.webp 256w,
+                                ./assets/static/images/PFP-Asterope-480w.webp 480w,
+                                ./assets/static/images/PFP-Asterope-720w.webp 720w
+                            "
+                            sizes="(max-width: 736px) 144px, 240px"
+                            alt="Lyra Phasma profile picture"
+                            decoding="async"
+                            class="profile-photo"
+                            alt="Portrait of Lyra Phasma"
+                        />
                     </div>
+
                     <h1>Lyra Phasma</h1>
                 </header>
-                <p>
-                    <span>
-                        Nyahallo! I am Lyra Phasma 
-                    </span>
-                </p>
+
+                <div class="section">
+                    <p>
+                        Nyahallo! I am Lyra Phasma, a software developer focused on automation,
+                        backend systems, web development, and Linux infrastructure.
+                    </p>
+                    <p>
+                        I build practical tools for real-world workflows, including data processing,
+                        image automation, web scrapers, REST APIs, and self-hosted services.
+                    </p>
+                </div>
+
                 <hr>
-                <p>
-                    <span>
-                        Yet another aspirant programmer™
-                    </span>
-                    <br>
-                    <span>
-                        Professional stackoverflow scavenger
-                    </span>
-                    <br>
-                    <span>
-                        Python and Web Developer
-                    </span>
-                </p>
+
+                <div class="section">
+                    <h2>Core Skills</h2>
+                    <p>
+                        Python &bull; Web Development &bull; REST APIs &bull; Automation
+                        &bull; Linux System Administration &bull; Web Scraping
+                    </p>
+                </div>
+
                 <hr>
-                <p>
-                    <span>
-                        Manga Downloaders ∙ Web scrapers ∙ REST APIs
-                    </span>
-                </p>
+
+                <div class="section">
+                    <h2>Highlights</h2>
+                    <ul>
+                        <li>Builds automation tools for production workflows</li>
+                        <li>Develops web scrapers, manga downloaders, and backend services</li>
+                        <li>Maintains self-hosted Linux services and infrastructure</li>
+                    </ul>
+                </div>
+
+                <hr>
+
+                <div class="section">
+                    <h2>Contact & Links</h2>
+                    <p>
+                        GitHub:
+                        <a href="https://github.com/whinee" target="_blank">github.com/whinee</a>
+                        <br>
+                        Email:
+                        <a href="mailto:whinyaan@gmail.com">whinyaan@gmail.com</a>
+                    </p>
+                </div>
+
                 <ul id="icons01" class="icons">
                     <li>
                         <a class="github" href="https://github.com/whinee" target="_blank">
@@ -140,13 +164,14 @@
                         </a>
                     </li>
                 </ul>
-                <a id="more-btn" href="404.html">
-                    <button>MORE</button>
+
+                <a id="more-btn" href="about.html">
+                    <button>View Full Profile</button>
                 </a>
             </div>
-        </div>
+        </main>
         <footer>
-            <p>Copyright &copy; 2026 Lyra Phasma. MIT Licensed.
+            <p>Copyright &copy; 2026 Lyra Phasma. MIT Licensed.</p>
         </footer>
     </div>
     <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 40 40"

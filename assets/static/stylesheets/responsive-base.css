@@ -52,6 +52,11 @@
         line-height: 1.25;
     }
 
+    .profile-photo {
+        width: 6rem;
+        height: 6rem;
+    }
+
     #icons01 {
         font-size: 1.25em;
         width: calc(100% + 1rem);

@@ -87,6 +87,7 @@ const newIndexContent = `
         content="width=device-width,initial-scale=1,user-scalable=no" />
 
     <link href="../assets/static/stylesheets/base.css" rel="stylesheet">
+    <link href="../assets/static/stylesheets/responsive-bg.css" rel="stylesheet">
     <link href="../assets/static/stylesheets/responsive-base.css" rel="stylesheet">
 </head>
 <body>
@@ -121,14 +122,14 @@ const newIndexContent = `
         </ul>
     </nav>
     <div id="wrapper">
-        <div id="main">
+        <main>
             <div class="inner">
                 <header>
                     <h1>Blog</h1>
                 </header>
                 ${blogCards}
             </div>
-        </div>
+        <main>
         <footer>
             <p>Copyright &copy; 2026 Lyra Phasma. MIT Licensed.
         </footer>
@@ -139,4 +140,4 @@ const newIndexContent = `
 
 fs.writeFileSync(indexFile, newIndexContent);
 
-console.log("✨ Blog index generated successfully.");
+console.log("Blog index generated successfully.");

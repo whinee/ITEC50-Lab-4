@@ -11,6 +11,7 @@ const htmlFiles = [
     "404.html",
     "about.html",
     "contact.html",
+    "curriculum-vitae.html",
     "feedback.html",
     "index.html",
 ];
@@ -103,6 +104,8 @@ try {
 
     let pagesTexContent = '';
 
+    console.log("Taking screenshots of pages.")
+
     for (const file of htmlFiles) {
         const url = `http://localhost:${PORT}/${file}`;
 
@@ -123,6 +126,7 @@ try {
             fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 
             await page.goto(url, { waitUntil: "networkidle0" });
+            await page.waitForSelector("main");
             await page.screenshot({ path: outputPath, clip: { x: 0, y: 0, width: vp.width, height: vp.height } });
 
             console.log("✔", filename);
@@ -148,6 +152,8 @@ try {
     console.log("LaTeX file created:", pagesOutputFile);
 
     let lighthouseReportTexContent = `% Automatically generated Lighthouse report for all pages\n\n`;
+
+    console.log("Making Lighthouse reports of the pages.")
 
     for (const file of htmlFiles) {
         const url = `http://localhost:${PORT}/${file}`;

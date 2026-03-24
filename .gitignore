@@ -5,6 +5,8 @@ _minted/
 
 # User-ignored files
 
+**/*.minted
+
 # Created by https://www.toptal.com/developers/gitignore/api/node,python,latex
 # Edit at https://www.toptal.com/developers/gitignore?templates=node,python,latex
 
